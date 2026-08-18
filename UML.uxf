@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.0.0">
+  <zoom_level>6</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>36</y>
+      <w>228</w>
+      <h>306</h>
+    </coordinates>
+    <panel_attributes>DynamicBeat
+--
+-serialVersionUID = 4907598771403025245L: long
+-screenImage: Image
+-screenGraphic: Graphics
+-quitButtonEnteredImage : ImageIcon
+-quitButtonBasicImage : ImageIcon
+-menuBar : JLabel
+-quitButton : JButton
+-isMainScreen = false: boolean
+-isGameScreen = false: boolean
+~trackList = new ArrayList&lt;Track&gt;(): ArrayList&lt;Track&gt;
+-titleImage: Image
+-selectedImage: Image
+-selectedMusic: Music
+-introMusic : Music
+-nowSelected = 0: int
++game: Game
+......
+--
++DynamicBeat(): ctor
++paint(Graphics g): void
+-screenDraw(Graphics2D g): void
+-selectTrack(int nowSelected2): void
+-selectLeft(): void
+-selectRight(): void
++gameStart(int nowSelected, String difficulty): void
+-enterMain(): void
+-backMain(): void
++gameOver(): void
++buttonEnteredMusicPlay(): void
++buttonPressedMusicPlay(): void
+
+fg=BLACK</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>36</y>
+      <w>252</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>Game
+--
+-gameInfoImage: Image
+-judgementLineImage : Image
+-noteRouteLineImage : Image
+-keyPadSImage : Image
+-titleName: String
+-difficulty: String
+-musicLoc: String
+-gameMusic: Music
+-score: int
+-combo: int
+~noteList = new ArrayList&lt;Note&gt;(): ArrayList&lt;Note&gt;
+......
+--
++Game(String titleName, String difficulty, String musicLoc): ctor
++screenDraw(Graphics2D g): void
++pressS(): void
++releaseS(): void
++pressMusic(): void
++close(): void
++dropNotes(String titleName): void
+-judge(String input): void
++judgeEvent(String judge): void
++run(): void
+......
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>516</x>
+      <y>36</y>
+      <w>462</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>Track
+--
+-titleImage: String
+-startImage: String
+-gameImage: String
+-startMusic: String
+-MusicLoc: String
+-titleName: String
+--
++Track(String titleImage, String startImage, String gameImage, String startMusic, String MusicLoc, String titleName): ctor
++getTitleImage(): String
++setTitleImage(String titleImage): void
++getStartImage(): String
++setStartImage(String startImage): void
++getGameImage(): String
++setGameImage(String gameImage): void
++getStartMusic(): String
++setStartMusic(String startMusic): void
++getMusicLoc(): String
++setGameMusic(String MusicLoc): void
++getTitleName(): String
++setTitleName(String titleName): void
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>354</y>
+      <w>228</w>
+      <h>162</h>
+    </coordinates>
+    <panel_attributes>Note
+--
+-noteBasicImage : Image
+-x: int
+-y = -100: int
+-noteType: String
+-isProceeded = true: boolean
+--
++Note(String noteType): ctor
++getNoteType(): String
++isProceeded(): boolean
++close(): void
++screenDraw(Graphics2D g): void
++drop(): void
++run(): void
++judge(): String
++getY(): int
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>288</y>
+      <w>252</w>
+      <h>114</h>
+    </coordinates>
+    <panel_attributes>Music
+--
+-player: Player
+-isLoop: boolean
+-file: File
+-fis: FileInputStream
+-bis: BufferedInputStream
+--
++Music(String name, boolean isLoop): ctor
++getTime(): int
++close(): void
++run(): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>408</y>
+      <w>252</w>
+      <h>96</h>
+    </coordinates>
+    <panel_attributes>Beat
+--
+-time: int
+-noteName: String
+--
++Beat(int time, String noteName): ctor
++getTime(): int
++setTime(int time): void
++getNoteName(): String
++setNoteName(String noteName): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>240</x>
+      <y>516</y>
+      <w>252</w>
+      <h>102</h>
+    </coordinates>
+    <panel_attributes>Main
+--
++SCREEN_WIDTH = 1280: int
++SCREEN_HEIGHT = 720: int
++NOTE_SPEED = 3: int
++SLEEP_TIME = 10: int
++REACH_TIME = 2: int
+--
++main(String[] args): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>522</y>
+      <w>228</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>KeyListener
+--
++keyPressed(KeyEvent e): void
++keyReleased(KeyEvent e): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>

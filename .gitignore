@@ -1,0 +1,9 @@
+# Compiled output
+bin/
+*.class
+
+# macOS
+.DS_Store
+
+# Eclipse settings (kept: .classpath / .project for Eclipse import)
+.settings/
