@@ -7,3 +7,10 @@ bin/
 
 # Eclipse settings (kept: .classpath / .project for Eclipse import)
 .settings/
+
+# Stray Eclipse project files inside resource folders
+src/images/.project
+src/music/.project
+
+# R session files
+.Rhistory
